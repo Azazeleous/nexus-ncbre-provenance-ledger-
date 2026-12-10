@@ -32,14 +32,21 @@ class NCSVStrideTests(unittest.TestCase):
         self.assertEqual(resumed.hashes_checked, 0)
         self.assertEqual(resumed.next_nonce, 12)
 
+    def test_invalid_network_is_rejected(self):
+        with self.assertRaises(ValueError):
+            NCSVJobMetadata("job-3", "aabb", "window-8", network="production")
+
     def test_extranonce_is_provenance_not_bitcoin_nonce(self):
-        metadata = NCSVJobMetadata("job-2", "aabbcc", "window-7", "external-extranonce-context")
+        metadata = NCSVJobMetadata("job-2", "aabbcc", "window-7", "external-extranonce-context", "main", "template-42")
         lane = allocate_stride_lanes("job-2", 0, 4, 2)[1]
         profile = ModelProfile("NCBRE_MODEL_PROFILE_V1", 100, 1, 1, True)
         with tempfile.TemporaryDirectory() as tmp:
             ledger = AppendOnlyLedger(Path(tmp) / "ledger.jsonl")
             receipt = run_stride_lane(bytes(76), (1 << 256) - 1, metadata, lane, profile, ledger)
             self.assertEqual(receipt["payload"]["candidate_nonce"], 1)
+            self.assertEqual(receipt["payload"]["network"], "main")
+            self.assertEqual(receipt["payload"]["template_id"], "template-42")
+            self.assertEqual(receipt["payload"]["candidate_header_hex"], (bytes(76) + (1).to_bytes(4, "little")).hex())
             self.assertTrue(receipt["payload"]["candidate_verified"])
             self.assertEqual(
                 receipt["payload"]["job_metadata"]["extranonce_context"],
