@@ -13,7 +13,8 @@ Consume upstream capabilities through narrow, versioned interfaces and evidence 
 | [Golden Atlas Forge](https://github.com/Azazeleous/The-Golden-Atlas-Forge) | README maps `src/crypto_commitments.py`, `src/repair_mining.py` | Discovery, artifact normalization, commitments, approval-gated repair intake | README establishes component scope; inspect exact source and tests before importing. |
 | [NEXUS-SENTINEL-LEDGER](https://github.com/machackabook/NEXUS-SENTINEL-LEDGER) | Receipt schema and mesh contract (portfolio receipt records PR #3 merge `ff605798...`) | Receipt interoperability and remote evidence transport | Contract lineage; no claim that a live Sentinel service is attached. |
 | [Project-NexusCryptic](https://github.com/machackabook/Project-NexusCryptic) | ADAM integration contract (PR #11 merge `044fe57f...`) | Admission and promotion interface | Contract only until authorized policy/evidence services are configured. |
-| [Gaia-The-Nexus-Generation](https://github.com/machackabook/Gaia-The-Nexus-Generation) | Factory scheduling contract (PR #10 merge `08f0f2b4...`) | Bounded scheduling and orchestration | Scheduling contract does not prove remote worker execution. |\n| [nexus-repo-sync](https://github.com/machackabook/nexus-repo-sync) | `docs/NCBRE_SYNC_CONTRACT_V1.md` | SHA-256 object-format-aware source synchronization | Native Git only when object formats match; otherwise exact-commit archive snapshot, never represented as full history. |
+| [Gaia-The-Nexus-Generation](https://github.com/machackabook/Gaia-The-Nexus-Generation) | Factory scheduling contract (PR #10 merge `08f0f2b4...`) | Bounded scheduling and orchestration | Scheduling contract does not prove remote worker execution. |
+| [nexus-repo-sync](https://github.com/machackabook/nexus-repo-sync) | `docs/NCBRE_SYNC_CONTRACT_V1.md` | SHA-256 object-format-aware source synchronization | Native Git only when object formats match; otherwise exact-commit archive snapshot, never represented as full history. |
 
 ## Sentinel and Continuity operational contracts
 
@@ -39,7 +40,11 @@ The connected Machackabook account inventory also includes `Nexus_Core`, `termux
 6. Keep optional integrations disabled until trust roots and services are configured.
 7. Promote only after independent review.
 
-## Object-format compatibility\n\nThe NCBRE repository uses SHA-256 Git object identifiers. A SHA-1-only client may fail before checkout. The sync contract therefore permits an exact-commit archive snapshot as a read-only fallback, with an archive digest and explicit `ARCHIVE_SNAPSHOT` label. It must never be represented as a full clone or a preserved commit graph. See [nexus-repo-sync contract](https://github.com/machackabook/nexus-repo-sync/blob/main/docs/NCBRE_SYNC_CONTRACT_V1.md).\n\n## Preservation rules
+## Object-format compatibility
+
+The NCBRE repository uses SHA-256 Git object identifiers. A SHA-1-only client may fail before checkout. The sync contract therefore permits an exact-commit archive snapshot as a read-only fallback, with an archive digest and explicit `ARCHIVE_SNAPSHOT` label. It must never be represented as a full clone or a preserved commit graph. See [nexus-repo-sync contract](https://github.com/machackabook/nexus-repo-sync/blob/main/docs/NCBRE_SYNC_CONTRACT_V1.md).
+
+## Preservation rules
 
 - Never force-push or overwrite upstream branches.
 - Never delete historical branches or receipts to imply convergence.
