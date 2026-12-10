@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Architecture · NEXUS NCBRE</title><link rel="stylesheet" href="../styles.css"></head><body><header><a class="brand" href="../index.html">◈ NEXUS <b>NCBRE</b></a><nav><a href="index.html">Dossiers</a><a href="capabilities.html">Capabilities</a><a href="mainnet.html">Mainnet</a></nav></header><main class="doc-main"><div class="eyebrow">DOSSIER 01 / ARCHITECTURE</div><h1>Two planes.<br><em>One evidence chain.</em></h1><p class="intro">Bitcoin consensus work and model provenance are separate planes. They meet at a job/receipt boundary; model metadata never becomes a consensus field.</p><pre class="diagram">OPERATOR / POLICY
+       |
+ADMISSION EVALUATOR
+ A · Authorization   C · Capacity
+ V · Verification    B · Boundary
+ P · Provenance / privacy
+       |
+  +----+--------------------+
+  |                         |
+BITCOIN WORK PLANE     MODEL CONTEXT PLANE
+Core RPC                ModelProfile
+chain + template        checkpoint / job identity
+  |                         |
+  +------------+------------+
+               |
+        NCSV SEARCH COORDINATOR
+       bounded / resumable nonce lanes
+               |
+          SHA-256d search
+               |
+       target comparison
+          /         \
+       no hit      candidate
+         |             |
+     checkpoint   independent verify
+                       |
+                 block assembly
+                  (separate gate)
+                       |
+                operator submit gate
+                       |
+                  Bitcoin Core
+                       |
+               node / chain evidence
+                       |
+              hash-linked ledger</pre><h2>Five admission predicates</h2><div class="cards"><article><label>A / AUTHORIZATION</label><h3>Who may act?</h3><p>Identity, scope, permission, and operation grant must be explicit.</p></article><article><label>C / CAPACITY</label><h3>Can it be bounded?</h3><p>CPU, memory, disk, network, and runtime budgets must be known.</p></article><article><label>V / VERIFICATION</label><h3>Can it be checked?</h3><p>Inputs, outputs, hashes, signatures, and claims need independent validation.</p></article><article><label>B / BOUNDARY</label><h3>Where may it act?</h3><p>Network, API, filesystem, privilege, and execution boundaries are enforced.</p></article><article><label>P / PROVENANCE</label><h3>Can its origin be traced?</h3><p>Source, revision, receipt lineage, and privacy constraints are preserved.</p></article></div><h2>Bitcoin header contract</h2><table><thead><tr><th>Offset</th><th>Bytes</th><th>Field</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>Version</td></tr><tr><td>4</td><td>32</td><td>Previous block hash</td></tr><tr><td>36</td><td>32</td><td>Merkle root</td></tr><tr><td>68</td><td>4</td><td>Time</td></tr><tr><td>72</td><td>4</td><td>nBits</td></tr><tr><td>76</td><td>4</td><td>Nonce</td></tr></tbody></table><p>The header is exactly 80 serialized bytes. SHA-256d is computed over those bytes. The digest is interpreted as a little-endian integer for target comparison; conventional displayed hash text reverses digest bytes.</p><h2>Nonce lane invariants</h2><ul><li>Intervals are half-open: <code>[start, end_exclusive)</code>.</li><li>Every lane is tied to a template/header-prefix digest.</li><li>Intervals must not overlap; the union must match the declared work range.</li><li>Checkpoints include next nonce, count, worker identity, software revision, and prior receipt hash.</li><li>Stale work is cancelled when the parent block changes.</li></ul><h2>Receipt lifecycle</h2><ol><li>Canonicalize event data.</li><li>Hash the receipt body.</li><li>Link the envelope to the previous chain hash.</li><li>Append and fsync the local JSONL record.</li><li>Verify every link before using it as evidence.</li><li>Publish only a sanitized projection.</li></ol><p class="note">A local hash chain is tamper-evident, not immutable against a privileged host administrator. Independent anchoring and restore tests are separate production gates.</p><a class="link" href="index.html">← Back to dossiers</a></main><footer><b>◈ NEXUS NCBRE</b><span>Architecture reference</span><a href="../index.html">Overview ↗</a></footer></body></html>
