@@ -180,3 +180,84 @@ class BitcoinCoreRPC:
 def check_expected_chain(info: dict[str, Any], expected: str = "main") -> None:
     if info.get("chain") != expected:
         raise BitcoinError(f"wrong Bitcoin network: expected {expected!r}, got {info.get('chain')!r}")
+
+@dataclass(frozen=True)
+class StrideSearchResult:
+    nonce: int | None
+    hashes_checked: int
+    digest_display: str | None
+    target: int
+    start_nonce: int
+    end_nonce_exclusive: int
+    lane_index: int
+    lane_count: int
+    next_nonce: int
+
+
+def sha256d_from_prefix_midstate(prefix76: bytes, nonce: int) -> bytes:
+    """Compute SHA-256d while reusing the first 64 header bytes as a SHA-256 midstate.
+
+    Bitcoin's 80-byte header keeps bytes 0..63 constant while only the nonce changes.
+    hashlib.copy() clones the first-block SHA-256 state; the final 16 header bytes and
+    nonce are then added for each candidate. The second SHA-256 is computed normally.
+    """
+    if len(prefix76) != 76:
+        raise BitcoinError("midstate computation requires exactly 76 header-prefix bytes")
+    if not 0 <= nonce <= UINT32_MAX:
+        raise BitcoinError("nonce must be uint32")
+    first_block_state = hashlib.sha256(prefix76[:64])
+    first_hash = first_block_state.copy()
+    first_hash.update(prefix76[64:76])
+    first_hash.update(nonce.to_bytes(4, "little"))
+    return hashlib.sha256(first_hash.digest()).digest()
+
+
+def search_nonce_stride(
+    prefix76: bytes,
+    start_nonce: int,
+    end_nonce_exclusive: int,
+    lane_index: int,
+    lane_count: int,
+    target: int,
+    next_nonce: int | None = None,
+) -> StrideSearchResult:
+    """Search one NCSV stride lane: n = start + lane_index + k * lane_count.
+
+    The lanes partition [start_nonce, end_nonce_exclusive) without overlap.
+    next_nonce is a resumable candidate position belonging to this lane.
+    """
+    if len(prefix76) != 76:
+        raise BitcoinError("stride search requires exactly 76 header-prefix bytes")
+    if not (0 <= start_nonce <= end_nonce_exclusive <= 1 << 32):
+        raise BitcoinError("nonce search interval must remain inside uint32 space")
+    if lane_count <= 0 or not 0 <= lane_index < lane_count:
+        raise BitcoinError("lane index must be within a positive lane count")
+    if not 0 < target < 1 << 256:
+        raise BitcoinError("target outside 256-bit range")
+
+    first = start_nonce + lane_index
+    cursor = first if next_nonce is None else next_nonce
+    if cursor < first or (cursor - first) % lane_count:
+        raise BitcoinError("checkpoint nonce is not aligned to this lane")
+    if cursor > end_nonce_exclusive + lane_count - 1:
+        raise BitcoinError("checkpoint nonce lies beyond this lane's exhaustion boundary")
+
+    midstate = hashlib.sha256(prefix76[:64])
+    checked = 0
+    while cursor < end_nonce_exclusive:
+        first_hash = midstate.copy()
+        first_hash.update(prefix76[64:76])
+        first_hash.update(cursor.to_bytes(4, "little"))
+        digest = hashlib.sha256(first_hash.digest()).digest()
+        checked += 1
+        if int.from_bytes(digest, "little") <= target:
+            return StrideSearchResult(
+                cursor, checked, digest[::-1].hex(), target, start_nonce,
+                end_nonce_exclusive, lane_index, lane_count, cursor + lane_count,
+            )
+        cursor += lane_count
+
+    return StrideSearchResult(
+        None, checked, None, target, start_nonce, end_nonce_exclusive,
+        lane_index, lane_count, cursor,
+    )
