@@ -8,7 +8,7 @@ from __future__ import annotations
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -46,7 +46,7 @@ class ChatStore:
             raise ValueError("session_id and a supported role are required")
         if not isinstance(content, str):
             raise TypeError("message content must be text")
-        stamp = datetime.now(timezone.utc).isoformat()
+        stamp = datetime.now(UTC).isoformat()
         with self._connect() as db:
             db.execute(
                 "INSERT INTO chats(session_id,timestamp,role,content) VALUES(?,?,?,?)",
@@ -104,6 +104,6 @@ class XAIChatClient:
         response = chat.sample()
         answer = response.content
         if not isinstance(answer, str):
-            raise RuntimeError("xAI response did not contain text content")
+            raise TypeError("xAI response did not contain text content")
         self.store.append(session_id, "assistant", answer)
         return answer
