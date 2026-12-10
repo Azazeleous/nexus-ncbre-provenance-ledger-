@@ -26,7 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     stride.add_argument("--start", required=True, type=int)
     stride.add_argument("--end", required=True, type=int, help="exclusive uint32-space end")
     stride.add_argument("--lane-index", required=True, type=int)
-    stride.add_argument("--lane-count", required=True, type=int)
+    stride.add_argument("--lane-count", required=True, type=int)\n    stride.add_argument("--next-nonce", type=int, help="resume from a lane-aligned checkpoint")
     stride.add_argument("--job-id", required=True)
     stride.add_argument("--arx-checkpoint-hex", required=True)
     stride.add_argument("--window-id", required=True)
