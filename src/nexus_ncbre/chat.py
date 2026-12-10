@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,11 +27,19 @@ class ChatStore:
             """)
             db.execute("CREATE INDEX IF NOT EXISTS idx_chats_session_id ON chats(session_id, id)")
 
+    @contextmanager
     def _connect(self):
         db = sqlite3.connect(self.database, timeout=10)
-        db.execute("PRAGMA journal_mode=WAL")
-        db.execute("PRAGMA busy_timeout=10000")
-        return db
+        try:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("PRAGMA busy_timeout=10000")
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def append(self, session_id: str, role: str, content: str) -> None:
         if not session_id or role not in {"system", "user", "assistant"}:
