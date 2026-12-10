@@ -18,13 +18,15 @@
 3. Configure trusted Bitcoin Core RPC.
 4. Query node status; check mainnet and synchronization.
 5. Query template; record height, previous hash, bits, and template identity.
-6. Cancel stale work when parent block changes.
-7. Allocate non-overlapping bounded intervals.
-8. Persist checkpoints and resume only from verified state.
-9. Independently recompute candidates.
-10. Do not submit until complete block assembly and independent validation exist.
-11. Record node response and later chain observation as separate events.
-12. Publish only sanitized status fields.
+6. Prepare a consensus-valid 76-byte header prefix through a complete block-assembly layer (external to this baseline).
+7. Allocate NCSV stride lanes with non-overlapping lane indices and persist each aligned `next_nonce` checkpoint.
+8. Cancel stale work when parent block changes.
+9. Independently recompute any candidate.
+10. Persist checkpoints and resume only from verified state.
+11. Do not submit until complete block assembly and independent validation exist.
+12. Record node response and later chain observation as separate events.
+13. Publish only sanitized status fields.
+14. Publish only sanitized status fields.
 
 ## Telemetry fields
 
