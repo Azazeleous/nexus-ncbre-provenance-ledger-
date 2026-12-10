@@ -139,6 +139,7 @@ This project is designed to interoperate through explicit, versioned contracts w
 - [NEXUS-SENTINEL-LEDGER](https://github.com/machackabook/NEXUS-SENTINEL-LEDGER) — receipt schema and mesh contract lineage.
 - [Project-NexusCryptic](https://github.com/machackabook/Project-NexusCryptic) — ADAM admission contract.
 - [Gaia-The-Nexus-Generation](https://github.com/machackabook/Gaia-The-Nexus-Generation) — factory scheduling contract.
+- [nexus-repo-sync](https://github.com/machackabook/nexus-repo-sync) — fast-forward-only synchronization and SHA-256 object-format-aware archive snapshot contract.
 
 These are verified source-lineage references, not a claim that every upstream service is currently connected. See [INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
