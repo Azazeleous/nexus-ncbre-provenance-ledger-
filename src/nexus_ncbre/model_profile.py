@@ -1,5 +1,6 @@
 """Model architecture accounting; fields are provenance, never Bitcoin consensus inputs."""
 from dataclasses import asdict, dataclass
+
 from .provenance import digest
 
 
