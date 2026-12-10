@@ -94,7 +94,7 @@ The model profile is provenance metadata. It is **not** a Bitcoin consensus inpu
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev]"\n# Optional xAI/Grok adapter: python -m pip install -e ".[xai]"
 python -m unittest discover -s tests -v
 ```
 
@@ -120,7 +120,7 @@ This release does **not** claim to assemble a complete candidate block. Coinbase
 
 ## Public documentation
 
-- [Architecture and event flow](docs/ARCHITECTURE.md)
+- [xAI chat and SQLite history](docs/CHAT.md)\n- [Architecture and event flow](docs/ARCHITECTURE.md)
 - [Capability and conditional-trigger register](docs/CAPABILITIES.md)
 - [Bitcoin mainnet operations](docs/MAINNET.md)
 - [Cross-repository integration map](docs/INTEGRATIONS.md)
