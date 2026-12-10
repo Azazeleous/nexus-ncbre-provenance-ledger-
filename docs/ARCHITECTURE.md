@@ -78,7 +78,7 @@ For lane index i and lane count L, candidate allocation can use `nonce(i,k) = st
 
 The coordinator must prove that ranges do not overlap and that their union matches the declared interval. The NCSV engine uses `n(i,k) = n0 + i + kL`; each lane resumes from its own `next_nonce`. The first 64 header bytes remain invariant during nonce-only search, so the engine clones a SHA-256 state after that first block and hashes the changing 16-byte tail plus nonce for each candidate. The second SHA-256 and target comparison still run for every candidate. Striding schedules candidates; it does not predict SHA-256d output or reverse SHA-256.
 
-`NCSVJobMetadata` records the job ID, ARX checkpoint hex, NCSV window ID, and optional extranonce context. Extranonce context remains provenance metadata; it is never packed into or confused with Bitcoin's uint32 header nonce.
+`NCSVJobMetadata` records the job ID, ARX checkpoint hex, NCSV window ID, network, optional template ID, and optional extranonce context. Extranonce context remains provenance metadata; it is never packed into or confused with Bitcoin's uint32 header nonce. A mining receipt includes the complete 76-byte header prefix and, when found, the full 80-byte candidate header so an independent verifier can reproduce the result.
 
 ## Receipt lifecycle
 
