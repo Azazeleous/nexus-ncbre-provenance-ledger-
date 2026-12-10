@@ -87,7 +87,7 @@ class Header:
             raise BitcoinError("target outside 256-bit range")
         return self.pow_integer <= bound
 
-    def with_nonce(self, nonce: int) -> "Header":
+    def with_nonce(self, nonce: int) -> Header:
         if not 0 <= nonce <= UINT32_MAX:
             raise BitcoinError("nonce must be uint32")
         return Header(self.raw[:76] + nonce.to_bytes(4, "little"))
@@ -132,7 +132,7 @@ class BitcoinCoreRPC:
         self._request_id = 0
 
     @classmethod
-    def from_env(cls) -> "BitcoinCoreRPC":
+    def from_env(cls) -> BitcoinCoreRPC:
         return cls(
             os.environ.get("BITCOIN_RPC_URL", "http://127.0.0.1:8332/"),
             os.environ.get("BITCOIN_RPC_USER", ""),
