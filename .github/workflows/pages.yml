@@ -1,4 +1,4 @@
-name: Publish NEXUS NCBRE Pages
+name: Publish NEXUS NCBRE Pages v2
 on:
   push:
     branches: [main]
