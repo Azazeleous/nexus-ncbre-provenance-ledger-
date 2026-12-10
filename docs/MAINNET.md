@@ -51,7 +51,7 @@ The chain guard defaults to `main`. A node still synchronizing is not production
 
 ## Header verification and bounded search
 
-`ncbre verify-header <160-hex-character-header>` verifies a serialized header. The Python API `search_nonce_range(prefix76, start, end_exclusive, target)` searches only the exact half-open interval requested. It never wraps uint32 or expands a range silently.
+`ncbre verify-header <160-hex-character-header>` verifies a serialized header. The Python API `search_nonce_range(prefix76, start, end_exclusive, target)` searches a contiguous half-open interval. The NCSV API `search_nonce_stride(prefix76, start, end_exclusive, lane_index, lane_count, target, next_nonce)` searches the sequence `n0 + i + kL`, reuses the first 64 header bytes as a SHA-256 midstate, and records a lane-aligned `next_nonce` checkpoint. It never wraps uint32 or expands the declared range silently.
 
 When the parent block changes, work on the old template must be cancelled. Nonce exhaustion requires a new valid template/coinbase/merkle construction, not integer overflow.
 
