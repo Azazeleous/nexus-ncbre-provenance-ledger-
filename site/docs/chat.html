@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAI Chat · NEXUS NCBRE</title><link rel="stylesheet" href="../styles.css"></head><body><header><a class="brand" href="../index.html">◈ NEXUS <b>NCBRE</b></a><nav><a href="index.html">Dossiers</a><a href="architecture.html">Architecture</a><a href="operations.html">Operations</a></nav></header><main class="doc-main"><div class="eyebrow">DOSSIER 06 / MODEL PROVIDER</div><h1>Conversation memory.<br><em>Local receipts.</em></h1><p class="intro">The optional xAI adapter preserves the original Grok + SQLite history function while using the current native xAI SDK conversation interface.</p><h2>Install</h2><pre class="diagram">python -m pip install -e ".[xai]"
+export XAI_API_KEY='your-xai-api-key'
+export XAI_MODEL='grok-4.6'</pre><p>Choose a model enabled for the account. The adapter does not hard-code an obsolete alias. Missing API key or model configuration stops before a network request.</p><h2>Use</h2><pre class="diagram">from nexus_ncbre.chat import ChatStore, XAIChatClient
+
+store = ChatStore("chat_history.db")
+grok = XAIChatClient(store)
+
+answer = grok.send(
+    session_id="operator-session-001",
+    user_text="Explain the latest verified NCBRE receipt.",
+    system_text="Distinguish evidence from inference.",
+)
+print(answer)</pre><h2>Persistence</h2><p>SQLite stores session ID, UTC timestamp, role, and message content. On subsequent calls, the adapter reconstructs native xAI SDK message objects from the saved transcript. The assistant message is stored only after a text response is returned.</p><h2>Privacy boundaries</h2><ul><li>Database is local and ignored by Git.</li><li>Do not place API keys, passwords, wallet material, or private node configuration in prompts.</li><li>Never publish the SQLite database to Pages.</li><li>OpenTelemetry export is not enabled by this adapter.</li><li>Provider model availability, account access, usage limits, and billing remain with xAI.</li></ul><p class="note">Official SDK interface: <a href="https://github.com/xai-org/xai-sdk-python">xai-org/xai-sdk-python ↗</a>. The adapter uses Client, chat.create, typed system/user/assistant messages, and chat.sample—not an assumed OpenAI-compatible method.</p><a class="link" href="index.html">← Back to dossiers</a></main><footer><b>◈ NEXUS NCBRE</b><span>Provider reference</span><a href="../index.html">Overview ↗</a></footer></body></html>
