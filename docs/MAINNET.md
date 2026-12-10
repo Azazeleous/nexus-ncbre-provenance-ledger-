@@ -53,6 +53,18 @@ The chain guard defaults to `main`. A node still synchronizing is not production
 
 `ncbre verify-header <160-hex-character-header>` verifies a serialized header. The Python API `search_nonce_range(prefix76, start, end_exclusive, target)` searches a contiguous half-open interval. The NCSV API `search_nonce_stride(prefix76, start, end_exclusive, lane_index, lane_count, target, next_nonce)` searches the sequence `n0 + i + kL`, reuses the first 64 header bytes as a SHA-256 midstate, and records a lane-aligned `next_nonce` checkpoint. It never wraps uint32 or expands the declared range silently.
 
+Example bounded lane invocation (the 76-byte prefix and target must come from a prepared, independently validated work context):
+
+```bash
+ncbre search-stride \\
+  --prefix76 "$HEADER_PREFIX_76_HEX" --target-hex "$TARGET_HEX" \\
+  --start 0 --end 4294967296 --lane-index 0 --lane-count 4 \\
+  --job-id job-001 --arx-checkpoint-hex aabbcc --window-id window-001 \\
+  --next-nonce 0
+```
+
+The command records a receipt and checkpoint to the local ledger. Supply a lane-aligned `--next-nonce` to resume. The template observer does not yet construct the coinbase/merkle prefix; the block assembler remains external.
+
 When the parent block changes, work on the old template must be cancelled. Nonce exhaustion requires a new valid template/coinbase/merkle construction, not integer overflow.
 
 ## Submission gate
