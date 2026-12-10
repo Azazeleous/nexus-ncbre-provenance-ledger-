@@ -63,7 +63,7 @@ class AppendOnlyLedger:
             supplied = row.pop("chain_sha256")
             if row.get("previous_receipt_sha256") != previous or digest(row) != supplied:
                 return False, count, supplied
-            body = {k: v for k, v in row.items() if k != "previous_receipt_sha256"}
+            body = {k: v for k, v in row.items()\n                    if k not in ("previous_receipt_sha256", "receipt_sha256") }
             if digest(body) != row.get("receipt_sha256"):
                 return False, count, supplied
             previous, count = supplied, count + 1
