@@ -9,15 +9,29 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[dev]"
-      - run: python -m unittest discover -s tests -v
-      - run: python -m compileall -q src tests
-      - run: ruff check src tests
+          cache-dependency-path: source/pyproject.toml
+      - name: Fetch source archive (SHA-256 Git object format compatible)
+        run: |
+          mkdir -p source
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Azazeleous/nexus-ncbre-provenance-ledger-/tarball/main \
+            | tar -xz --strip-components=1 -C source
+      - name: Install package
+        working-directory: source
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Unit tests
+        working-directory: source
+        run: python -m unittest discover -s tests -v
+      - name: Compile check
+        working-directory: source
+        run: python -m compileall -q src tests
+      - name: Lint
+        working-directory: source
+        run: ruff check src tests
