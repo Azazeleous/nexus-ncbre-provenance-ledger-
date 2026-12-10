@@ -1,8 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
-from nexus_ncbre.provenance import AppendOnlyLedger
+
 from nexus_ncbre.model_profile import ModelProfile
+from nexus_ncbre.provenance import AppendOnlyLedger
 
 
 class ProvenanceTests(unittest.TestCase):
