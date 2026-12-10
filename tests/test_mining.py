@@ -1,8 +1,8 @@
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 
-from nexus_ncbre.bitcoin import sha256d, sha256d_from_prefix_midstate, search_nonce_stride
+from nexus_ncbre.bitcoin import search_nonce_stride, sha256d, sha256d_from_prefix_midstate
 from nexus_ncbre.mining import NCSVJobMetadata, allocate_stride_lanes, run_stride_lane
 from nexus_ncbre.model_profile import ModelProfile
 from nexus_ncbre.provenance import AppendOnlyLedger
@@ -41,8 +41,10 @@ class NCSVStrideTests(unittest.TestCase):
             receipt = run_stride_lane(bytes(76), (1 << 256) - 1, metadata, lane, profile, ledger)
             self.assertEqual(receipt["payload"]["candidate_nonce"], 1)
             self.assertTrue(receipt["payload"]["candidate_verified"])
-            self.assertEqual(receipt["payload"]["job_metadata"]["extranonce_context"],
-                             "external-extranonce-context")
+            self.assertEqual(
+                receipt["payload"]["job_metadata"]["extranonce_context"],
+                "external-extranonce-context",
+            )
             self.assertEqual(receipt["payload"]["lane"]["next_nonce"], 3)
             self.assertTrue(ledger.verify()[0])
 
