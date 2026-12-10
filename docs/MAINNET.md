@@ -56,7 +56,7 @@ The chain guard defaults to `main`. A node still synchronizing is not production
 Example bounded lane invocation (the 76-byte prefix and target must come from a prepared, independently validated work context):
 
 ```bash
-ncbre search-stride --prefix76 "$HEADER_PREFIX_76_HEX" --target-hex "$TARGET_HEX" --start 0 --end 4294967296 --lane-index 0 --lane-count 4 --job-id job-001 --arx-checkpoint-hex aabbcc --window-id window-001 --next-nonce 0
+ncbre search-stride --prefix76 "$HEADER_PREFIX_76_HEX" --target-hex "$TARGET_HEX" --start 0 --end 4294967296 --lane-index 0 --lane-count 4 --job-id job-001 --arx-checkpoint-hex aabbcc --window-id window-001 --network main --template-id template-001 --next-nonce 0
 ```
 
 The command records a receipt and checkpoint to the local ledger. Supply a lane-aligned `--next-nonce` to resume. The template observer does not yet construct the coinbase/merkle prefix; the block assembler remains external.
