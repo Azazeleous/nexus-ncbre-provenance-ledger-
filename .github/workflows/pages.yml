@@ -9,7 +9,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-v2-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -35,6 +35,9 @@ jobs:
           cp source/SECURITY.md _site/SECURITY.md
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: nexus-ncbre-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: nexus-ncbre-pages-${{ github.run_id }}-${{ github.run_attempt }}
