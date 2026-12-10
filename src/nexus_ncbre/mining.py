@@ -20,10 +20,14 @@ class NCSVJobMetadata:
     arx_checkpoint_hex: str
     ncsv_window_id: str
     extranonce_context: str | None = None
+    network: str = "main"
+    template_id: str | None = None
 
     def __post_init__(self) -> None:
         if not self.job_id or not self.ncsv_window_id:
             raise ValueError("job_id and ncsv_window_id are required")
+        if self.network not in {"main", "test", "signet", "regtest"}:
+            raise ValueError("network must be main, test, signet, or regtest")
         if not self.arx_checkpoint_hex:
             raise ValueError("ARX checkpoint hex is required")
         try:
@@ -115,6 +119,9 @@ def run_stride_lane(
         "schema": "NCBRE_MINING_FRAME_V1",
         "algorithm": "SHA256D",
         "job_metadata": metadata.to_dict(),
+        "network": metadata.network,
+        "template_id": metadata.template_id,
+        "header_prefix_hex": header_prefix76.hex(),
         "header_prefix_sha256": hashlib.sha256(header_prefix76).hexdigest(),
         "target_hex": f"{target:064x}",
         "lane": {
@@ -128,6 +135,7 @@ def run_stride_lane(
         "hashes_checked": result.hashes_checked,
         "candidate_nonce": result.nonce,
         "candidate_hash": result.digest_display,
+        "candidate_header_hex": (header_prefix76 + result.nonce.to_bytes(4, "little")).hex() if result.nonce is not None else None,
         "candidate_verified": candidate_verified,
         "model_profile": model_profile.receipt() if model_profile else None,
     }
