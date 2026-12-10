@@ -31,6 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
     stride.add_argument("--job-id", required=True)
     stride.add_argument("--arx-checkpoint-hex", required=True)
     stride.add_argument("--window-id", required=True)
+    stride.add_argument("--network", choices=("main", "test", "signet", "regtest"), default="main")
+    stride.add_argument("--template-id")
     stride.add_argument("--extranonce-context")
     stride.add_argument("--ledger-path", default=os.environ.get("NCBRE_LEDGER_PATH", "./var/ncbre-ledger.jsonl"))
 
