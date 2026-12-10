@@ -1,7 +1,7 @@
-"""Optional xAI chat client with explicit SQLite conversation persistence.
+"""Optional xAI chat client with SQLite conversation history.
 
-Chat storage is local to the operator-selected database. Do not store secrets or
-sensitive personal information in prompts or public artifacts.
+Uses the native xAI SDK chat.create / append / sample interface. Chat transcripts
+are local operator data; do not store secrets or sensitive personal information.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ class ChatStore:
                     content TEXT NOT NULL
                 )
             """)
-            db.execute("CREATE INDEX IF NOT EXISTS idx_chats_session_time ON chats(session_id, timestamp, id)")
+            db.execute("CREATE INDEX IF NOT EXISTS idx_chats_session_id ON chats(session_id, id)")
 
     def _connect(self):
         db = sqlite3.connect(self.database, timeout=10)
@@ -54,7 +54,7 @@ class ChatStore:
 
 
 class XAIChatClient:
-    """Provider adapter. Importing this module does not make a network request."""
+    """Provider adapter; no network request occurs during import or construction."""
 
     def __init__(self, store: ChatStore, api_key: str | None = None, model: str | None = None):
         self.store = store
@@ -66,17 +66,34 @@ class XAIChatClient:
             raise RuntimeError("Set XAI_MODEL to a model enabled for your xAI account")
         try:
             from xai_sdk import Client
+            from xai_sdk.chat import assistant, system, user
         except ImportError as exc:
             raise RuntimeError("Install the optional dependency: pip install -e '.[xai]'") from exc
         self.client = Client(api_key=self.api_key)
+        self._system, self._user, self._assistant = system, user, assistant
 
     def send(self, session_id: str, user_text: str, system_text: str | None = None) -> str:
-        if system_text and not self.store.history(session_id):
+        history = self.store.history(session_id)
+        if not history and system_text:
             self.store.append(session_id, "system", system_text)
+            history = self.store.history(session_id)
+        if not history and not system_text:
+            # A conversation without a system message is valid.
+            history = []
+        typed = []
+        for item in history:
+            role, content = item["role"], item["content"]
+            if role == "system":
+                typed.append(self._system(content))
+            elif role == "assistant":
+                typed.append(self._assistant(content))
+            else:
+                typed.append(self._user(content))
+        typed.append(self._user(user_text))
         self.store.append(session_id, "user", user_text)
-        messages = self.store.history(session_id)
-        response = self.client.chat.completions.create(model=self.model, messages=messages)
-        answer = response.choices[0].message.content
+        chat = self.client.chat.create(model=self.model, messages=typed)
+        response = chat.sample()
+        answer = response.content
         if not isinstance(answer, str):
             raise RuntimeError("xAI response did not contain text content")
         self.store.append(session_id, "assistant", answer)
