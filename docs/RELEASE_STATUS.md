@@ -8,7 +8,6 @@
 - Bitcoin Core RPC adapter for chain status, template metadata, and explicitly gated raw block submission.
 - Model parameter profile arithmetic and digest.
 - Optional xAI native SDK client with local SQLite session history.
-- Optional xAI native SDK client with local SQLite session history.
 - Canonical receipt and hash-linked JSONL ledger.
 - NCSV stride lane coordinator, resumable lane checkpoint, ARX/NCSV metadata, and independent candidate verification.
 - CLI for node status, template observation, header verification, NCSV stride execution, gated complete-block submission, and ledger verification.
