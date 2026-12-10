@@ -1,0 +1,9 @@
+{
+  "schema": "NEXUS_NCBRE_PUBLIC_STATUS_V1",
+  "overall": "YELLOW",
+  "network": "Not connected",
+  "height": null,
+  "observed_at_utc": null,
+  "ledger_valid": null,
+  "note": "Initial status: no operator-published mainnet observation is available. Unknown is not success."
+}
