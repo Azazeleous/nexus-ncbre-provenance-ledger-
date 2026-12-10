@@ -15,6 +15,16 @@ Consume upstream capabilities through narrow, versioned interfaces and evidence 
 | [Project-NexusCryptic](https://github.com/machackabook/Project-NexusCryptic) | ADAM integration contract (PR #11 merge `044fe57f...`) | Admission and promotion interface | Contract only until authorized policy/evidence services are configured. |
 | [Gaia-The-Nexus-Generation](https://github.com/machackabook/Gaia-The-Nexus-Generation) | Factory scheduling contract (PR #10 merge `08f0f2b4...`) | Bounded scheduling and orchestration | Scheduling contract does not prove remote worker execution. |
 
+## Sentinel and Continuity operational contracts
+
+The inspected `machackabook/NEXUS-SENTINEL-LEDGER` README describes an append-only claim surface, remedy-card catalog, heartbeat/cascade workflows, verified artifact retrieval, network-probe receipts, and a guarded CURRENT/FALLBACK hot-swap invariant. It explicitly treats ALERT as an observation—not permission to execute arbitrary repair code. NCBRE should consume receipt and health contracts only; it must not import Sentinel remediation shell scripts into the mining process or let a mining receipt trigger device repair.
+
+The inspected `machackabook/Project-NexusCryptic` README documents a one-repository-per-hop waterfall, append-only stamps, no history rewrite, and operator-injected cascade authorization. Its ADAM contract is a useful promotion boundary: NCBRE may create a proposal and evidence packet, but may not automatically rewrite or cascade changes across sibling repositories.
+
+The inspected `machackabook/Gaia-The-Nexus-Generation` README describes a factory loop (intent → plan → compute → build → verify → package → deliver) and an additive bounded discovery-job contract. NCBRE can publish a validated job/result envelope to that scheduler after its own checks. A factory schedule is not proof that a worker ran.
+
+The inspected `machackabook/nexus-repo-sync` README describes fast-forward-only synchronization and explicitly stops on divergence. Any future sync adapter must preserve that invariant: divergence means review, never reset or force-push.
+
 ## Other account repositories: candidate-only
 
 The connected Machackabook account inventory includes `Nexus_Core`, `nexus-repo-sync`, `termux-app`, `termux-packages`, and `adb_trace`. These may support device enrollment, repository synchronization, or mobile telemetry, but their source interfaces, license, and security posture have not yet been reviewed for this integration. They are not dependencies.
