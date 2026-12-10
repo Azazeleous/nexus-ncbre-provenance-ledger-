@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
+xai = ["xai-sdk>=1.0"]
 
 [project.scripts]
 ncbre = "nexus_ncbre.cli:main"
