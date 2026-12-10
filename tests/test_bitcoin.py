@@ -1,5 +1,5 @@
 import unittest
-from nexus_ncbre.bitcoin import BitcoinError, Header, compact_to_target, target_to_compact, search_nonce_range, sha256d
+from nexus_ncbre.bitcoin import (\n    BitcoinError,\n    Header,\n    compact_to_target,\n    search_nonce_range,\n    sha256d,\n    target_to_compact,\n)
 
 
 class BitcoinTests(unittest.TestCase):
