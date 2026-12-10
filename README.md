@@ -77,7 +77,7 @@ The model profile is provenance metadata. It is **not** a Bitcoin consensus inpu
 | SHA-256d and 80-byte header verification | Core primitive | Known vectors and deterministic tests |
 | Compact nBits target decoding | Core primitive | Boundary and known-vector tests |
 | Bounded uint32 nonce search | Core primitive | Exact interval accounting |
-| Nonce lanes and resumable checkpoints | Architecture / staged coordinator | Disjoint ranges and restart tests |
+| NCSV stride lanes and resumable checkpoints | Implemented local engine | Disjoint lane coverage, midstate equivalence, checkpoint and receipt tests |
 | Bitcoin Core JSON-RPC | Implemented adapter | Authenticated live RPC response |
 | Mainnet work observation | Operator-configured | `chain=main`, height, previous hash, bits |
 | Complete coinbase / merkle / witness block assembly | Not implemented in this baseline | Full block assembler + independent validation |
