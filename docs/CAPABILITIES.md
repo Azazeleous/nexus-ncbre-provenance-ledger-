@@ -17,7 +17,7 @@
 | 80-byte header parser | AVAILABLE | Exactly 80 bytes | Rejects other lengths |
 | Compact target decoder | AVAILABLE | Positive uint32 nBits | Rejects negative/zero/out-of-range |
 | Header PoW verifier | AVAILABLE | Header and target/nBits | Malformed target raises |
-| Bounded nonce search | AVAILABLE | 76-byte prefix, bounded interval, target | Rejects invalid range; never wraps |
+| Bounded nonce search | AVAILABLE | 76-byte prefix, bounded interval, target | Rejects invalid range; never wraps |\n| NCSV stride search + midstate reuse | AVAILABLE | Header prefix, target, lane index/count, aligned checkpoint | Rejects misaligned checkpoints and overlapping allocations |
 | Bitcoin Core chain status | CONFIGURATION_REQUIRED | URL + RPC username/password | Fails on auth/network/RPC errors |
 | Live template read | CONFIGURATION_REQUIRED | Authenticated node and template support | No fabricated work |
 | Mainnet guard | CONFIGURATION_REQUIRED | Expected chain defaults to main | Rejects wrong chain |
