@@ -4,7 +4,7 @@
 
 ### Implemented in source baseline
 - SHA-256d and strict 80-byte header primitives.
-- Compact target conversion and bounded nonce search.
+- Compact target conversion, bounded nonce search, and NCSV stride lanes with first-block SHA-256 midstate reuse.
 - Bitcoin Core RPC adapter for chain status, template metadata, and explicitly gated raw block submission.
 - Model parameter profile arithmetic and digest.
 - Canonical receipt and hash-linked JSONL ledger.
@@ -16,7 +16,6 @@
 - Complete Bitcoin block assembly.
 - Stratum pool client / ASIC driver.
 - Production multi-device lease coordinator and remote checkpoint replication.
-- xAI chat adapter implementation (optional adapter planned).
 - Remote immutable anchoring and production key custody.
 - Runtime imports of CRYPTIC, ADAM, Sentinel, OMNI-KERNEL, or Golden Atlas.
 
