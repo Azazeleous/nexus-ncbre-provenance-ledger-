@@ -26,7 +26,7 @@
 | Canonical receipt | AVAILABLE | JSON-safe payload | Serialization errors surface |
 | Local append-only ledger | AVAILABLE | Writable path | Filesystem errors surface |
 | Ledger verification | AVAILABLE | Existing JSONL ledger | Stops at first broken link |
-| xAI chat provider | NOT_IMPLEMENTED | Optional provider module still required | No provider call is made |
+| xAI chat + SQLite history | CONFIGURATION_REQUIRED | Install `.[xai]`, set XAI_API_KEY and XAI_MODEL, create ChatStore, call send() | Missing config/dependency fails before network request; provider errors do not fabricate assistant messages |
 | Full Bitcoin block assembler | NOT_IMPLEMENTED | Coinbase/merkle/witness/transactions | No complete-block claim |
 | ASIC / Stratum client | NOT_IMPLEMENTED | Separate pool adapter and authorization | No pool-mining claim |
 | Wallet signing / payout | NOT_IMPLEMENTED | Intentionally excluded | No wallet/key actions |
